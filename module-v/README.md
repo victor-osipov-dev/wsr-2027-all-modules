@@ -21,6 +21,7 @@ module-v/
       ├─ api.js            — axios-клиент (Client + Authorization)
       ├─ router.js         — маршруты и гвард авторизации
       ├─ bootstrap.min.css — шаблон Bootstrap 5
+      ├─ components/       — Field.vue, RecipeCard.vue (переиспользуемые блоки)
       └─ views/            — страницы (Login, Register, Recipes, Recipe, MyRecipes, RecipeForm, Constructor)
 ```
 

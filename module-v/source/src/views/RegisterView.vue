@@ -2,6 +2,7 @@
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 import api, { fieldErrors, errorMessage } from '../api';
+import Field from '../components/Field.vue';
 
 const router = useRouter();
 const form = ref({ email: '', name: '', password: '', password_confirmation: '', consent: false });
@@ -14,6 +15,10 @@ const submit = async () => {
     message.value = '';
     if (form.value.password !== form.value.password_confirmation) {
         errors.value = { password: 'Пароли не совпадают' };
+        return;
+    }
+    if (!form.value.consent) {
+        errors.value = { consent: 'Подтвердите согласие на обработку персональных данных' };
         return;
     }
     try {
@@ -32,51 +37,26 @@ const submit = async () => {
             <h1 class="h3 mb-3">Регистрация</h1>
             <div v-if="message" class="alert alert-danger" role="alert">{{ message }}</div>
             <form class="card card-body" novalidate @submit.prevent="submit">
-                <label class="form-label" for="reg-email">E-mail</label>
-                <input
-                    id="reg-email"
-                    v-model="form.email"
-                    type="email"
-                    required
-                    class="form-control"
-                    :class="{ 'is-invalid': errors.email }"
-                />
-                <div v-if="errors.email" class="invalid-feedback">{{ errors.email }}</div>
-
-                <label class="form-label mt-3" for="reg-name">Имя</label>
-                <input
-                    id="reg-name"
-                    v-model="form.name"
-                    type="text"
-                    required
-                    class="form-control"
-                    :class="{ 'is-invalid': errors.name }"
-                />
-                <div v-if="errors.name" class="invalid-feedback">{{ errors.name }}</div>
-
-                <label class="form-label mt-3" for="reg-password">Пароль</label>
-                <input
+                <Field id="reg-email" label="E-mail" type="email" v-model="form.email" :error="errors.email" required />
+                <Field class="mt-3" id="reg-name" label="Имя" v-model="form.name" :error="errors.name" required />
+                <Field
+                    class="mt-3"
                     id="reg-password"
+                    label="Пароль"
+                    type="password"
                     v-model="form.password"
-                    type="password"
+                    :error="errors.password"
                     required
-                    class="form-control"
-                    :class="{ 'is-invalid': errors.password }"
                 />
-                <div v-if="errors.password" class="invalid-feedback">{{ errors.password }}</div>
-
-                <label class="form-label mt-3" for="reg-password2">Повтор пароля</label>
-                <input
+                <Field
+                    class="mt-3"
                     id="reg-password2"
-                    v-model="form.password_confirmation"
+                    label="Повтор пароля"
                     type="password"
+                    v-model="form.password_confirmation"
+                    :error="errors.password_confirmation"
                     required
-                    class="form-control"
-                    :class="{ 'is-invalid': errors.password_confirmation }"
                 />
-                <div v-if="errors.password_confirmation" class="invalid-feedback">
-                    {{ errors.password_confirmation }}
-                </div>
 
                 <div class="form-check mt-3">
                     <input

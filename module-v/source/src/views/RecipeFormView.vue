@@ -1,7 +1,8 @@
 <script setup>
 import { ref, onMounted, computed } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import api, { fieldErrors, errorMessage } from '../api';
+import api, { asList, fieldErrors, errorMessage } from '../api';
+import Field from '../components/Field.vue';
 
 const route = useRoute();
 const router = useRouter();
@@ -16,9 +17,7 @@ const selected = ref([]);
 // Справочник ингредиентов (алфавитный порядок); при редактировании — данные рецепта.
 onMounted(async () => {
     const { data } = await api.get('/ingredients');
-    ingredients.value = (Array.isArray(data) ? data : data.data || []).sort((a, b) =>
-        a.title.localeCompare(b.title, 'ru')
-    );
+    ingredients.value = asList(data).sort((a, b) => a.title.localeCompare(b.title, 'ru'));
     if (id.value) {
         const { data: r } = await api.get(`/recipes/${id.value}`);
         form.value = { title: r.title, description: r.description, calories: r.calories, cooking_time: r.cooking_time };
@@ -54,16 +53,7 @@ const submit = async () => {
     <div v-if="message" class="alert alert-danger" role="alert">{{ message }}</div>
 
     <form class="card card-body" novalidate @submit.prevent="submit">
-        <label class="form-label" for="f-title">Название</label>
-        <input
-            id="f-title"
-            v-model="form.title"
-            type="text"
-            required
-            class="form-control"
-            :class="{ 'is-invalid': errors.title }"
-        />
-        <div v-if="errors.title" class="invalid-feedback">{{ errors.title }}</div>
+        <Field id="f-title" label="Название" v-model="form.title" :error="errors.title" required />
 
         <label class="form-label mt-3" for="f-description">Описание</label>
         <textarea
@@ -78,30 +68,28 @@ const submit = async () => {
 
         <div class="row">
             <div class="col-md-6">
-                <label class="form-label mt-3" for="f-calories">Калорийность, ккал</label>
-                <input
+                <Field
+                    class="mt-3"
                     id="f-calories"
-                    v-model="form.calories"
+                    label="Калорийность, ккал"
                     type="number"
                     min="0"
+                    v-model="form.calories"
+                    :error="errors.calories"
                     required
-                    class="form-control"
-                    :class="{ 'is-invalid': errors.calories }"
                 />
-                <div v-if="errors.calories" class="invalid-feedback">{{ errors.calories }}</div>
             </div>
             <div class="col-md-6">
-                <label class="form-label mt-3" for="f-time">Время, минут</label>
-                <input
+                <Field
+                    class="mt-3"
                     id="f-time"
-                    v-model="form.cooking_time"
+                    label="Время, минут"
                     type="number"
                     min="1"
+                    v-model="form.cooking_time"
+                    :error="errors.cooking_time"
                     required
-                    class="form-control"
-                    :class="{ 'is-invalid': errors.cooking_time }"
                 />
-                <div v-if="errors.cooking_time" class="invalid-feedback">{{ errors.cooking_time }}</div>
             </div>
         </div>
 

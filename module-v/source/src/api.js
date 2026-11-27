@@ -15,17 +15,16 @@ api.interceptors.request.use((config) => {
 
 // Приводит серверные 422-ошибки к объекту { поле: сообщение }.
 export const fieldErrors = (error) => {
-    const errors = (error && error.response && error.response.data && error.response.data.errors) || {};
+    const errors = error?.response?.data?.errors || {};
     return Object.fromEntries(
-        Object.entries(errors).map(([field, list]) => [field, Array.isArray(list) ? list[0] : list])
+        Object.entries(errors).map(([field, list]) => [field, Array.isArray(list) ? list[0] : list]),
     );
 };
 
 // Текст общей ошибки запроса (или запасной вариант).
-export const errorMessage = (error, fallback) =>
-    (error && error.response && error.response.data && error.response.data.message) || fallback;
+export const errorMessage = (error, fallback) => error?.response?.data?.message || fallback;
 
 // Сервер может вернуть массив или объект пагинации — берём список рецептов.
-export const asList = (payload) => (Array.isArray(payload) ? payload : (payload && payload.data) || []);
+export const asList = (payload) => (Array.isArray(payload) ? payload : payload?.data || []);
 
 export default api;

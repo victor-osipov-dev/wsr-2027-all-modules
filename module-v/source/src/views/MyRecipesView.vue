@@ -1,6 +1,7 @@
 <script setup>
 import { ref, onMounted } from 'vue';
 import api, { asList } from '../api';
+import RecipeCard from '../components/RecipeCard.vue';
 
 const recipes = ref([]);
 const pending = ref(null);
@@ -28,25 +29,14 @@ onMounted(load);
 
     <div class="row g-3">
         <div v-for="r in recipes" :key="r.id" class="col-md-6 col-lg-4">
-            <article class="card h-100">
-                <img
-                    v-if="r.default_image || r.image"
-                    :src="r.default_image || r.image"
-                    class="card-img-top"
-                    :alt="r.title"
-                />
-                <div class="card-body d-flex flex-column">
-                    <h5 class="card-title">{{ r.title }}</h5>
-                    <p class="card-text text-muted small">{{ r.description }}</p>
-                    <p class="small">🔥 {{ r.calories }} ккал</p>
-                    <div class="d-flex gap-2 mt-auto">
-                        <router-link :to="`/recipes/${r.id}/edit`" class="btn btn-secondary btn-sm"
-                            >Редактировать</router-link
-                        >
-                        <button type="button" class="btn btn-danger btn-sm" @click="pending = r">Удалить</button>
-                    </div>
+            <RecipeCard :recipe="r">
+                <div class="d-flex gap-2 mt-auto">
+                    <router-link :to="`/recipes/${r.id}/edit`" class="btn btn-secondary btn-sm"
+                        >Редактировать</router-link
+                    >
+                    <button type="button" class="btn btn-danger btn-sm" @click="pending = r">Удалить</button>
                 </div>
-            </article>
+            </RecipeCard>
         </div>
     </div>
 

@@ -698,3 +698,155 @@
   white-space: nowrap !important;
   border: 0 !important;
 }
+
+/* ============================================================
+   11. Утилиты и компоненты, используемые в SPA
+   ============================================================ */
+.mt-2 {
+  margin-top: 0.5rem !important;
+}
+.mt-auto {
+  margin-top: auto !important;
+}
+.ms-1 {
+  margin-left: 0.25rem !important;
+}
+.me-auto {
+  margin-right: auto !important;
+}
+.gap-2 {
+  gap: 0.5rem !important;
+}
+.g-3 {
+  --bs-gutter-x: 1rem;
+  --bs-gutter-y: 1rem;
+}
+.g-4 {
+  --bs-gutter-x: 1.5rem;
+  --bs-gutter-y: 1.5rem;
+}
+.flex-wrap {
+  flex-wrap: wrap !important;
+}
+.justify-content-end {
+  justify-content: flex-end !important;
+}
+.align-middle {
+  vertical-align: middle !important;
+}
+.small {
+  font-size: 0.875em;
+}
+.h3 {
+  font-size: 1.75rem;
+}
+.h5 {
+  font-size: 1.25rem;
+}
+.fw-bold {
+  font-weight: 700 !important;
+}
+.border-primary {
+  border-color: var(--bs-primary) !important;
+}
+
+.list-unstyled {
+  padding-left: 0;
+  list-style: none;
+}
+.list-group {
+  display: flex;
+  flex-direction: column;
+  padding-left: 0;
+  margin-bottom: 0;
+  border-radius: var(--bs-border-radius);
+}
+.list-group-item {
+  position: relative;
+  display: block;
+  padding: 0.5rem 1rem;
+  color: var(--bs-body-color);
+  text-decoration: none;
+  background-color: #fff;
+  border: 1px solid var(--bs-border-color);
+}
+.list-group-item + .list-group-item {
+  border-top-width: 0;
+}
+.list-group-item:first-child {
+  border-top-left-radius: inherit;
+  border-top-right-radius: inherit;
+}
+.list-group-item:last-child {
+  border-bottom-left-radius: inherit;
+  border-bottom-right-radius: inherit;
+}
+
+.navbar-dark .navbar-brand,
+.navbar-dark .navbar-nav .nav-link {
+  color: rgba(255, 255, 255, 0.75);
+}
+.navbar-dark .navbar-brand:hover,
+.navbar-dark .navbar-nav .nav-link:hover {
+  color: #fff;
+}
+.bg-dark {
+  background-color: #212529 !important;
+}
+
+.btn-outline-light {
+  color: #f8f9fa;
+  border-color: #f8f9fa;
+}
+.btn-outline-light:hover {
+  color: #212529;
+  background-color: #f8f9fa;
+}
+
+.btn-close {
+  width: 1em;
+  height: 1em;
+  padding: 0;
+  color: #000;
+  background: transparent;
+  border: 0;
+  opacity: 0.5;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.btn-close::before {
+  content: '×';
+  display: block;
+}
+.btn-close-white {
+  color: #fff;
+  opacity: 0.8;
+}
+
+.position-fixed {
+  position: fixed !important;
+}
+.top-0 {
+  top: 0 !important;
+}
+.start-0 {
+  left: 0 !important;
+}
+
+@media (min-width: 768px) {
+  .col-md-5 {
+    flex: 0 0 auto;
+    width: 41.66666667%;
+  }
+  .col-md-7 {
+    flex: 0 0 auto;
+    width: 58.33333333%;
+  }
+}
+
+/* Сообщения валидации видны только у полей с ошибкой (требование ТЗ) */
+.is-invalid ~ .invalid-feedback,
+.was-validated .form-control:invalid ~ .invalid-feedback {
+  display: block;
+}

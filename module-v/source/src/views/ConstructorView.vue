@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed, watch, onMounted } from 'vue';
 import api, { asList } from '../api';
+import RecipeCard from '../components/RecipeCard.vue';
 
 const ingredients = ref([]);
 const selected = ref([]);
@@ -38,7 +39,7 @@ watch(() => selected.value.slice().sort().join(','), load);
 
 onMounted(async () => {
     const { data } = await api.get('/ingredients');
-    ingredients.value = Array.isArray(data) ? data : data.data || [];
+    ingredients.value = asList(data);
     await load();
 });
 </script>
@@ -96,20 +97,7 @@ onMounted(async () => {
     <h2 class="h5">Найдено рецептов: {{ recipes.length }}</h2>
     <div class="row g-3">
         <div v-for="r in recipes" :key="r.id" class="col-md-6 col-lg-4">
-            <article class="card h-100">
-                <router-link :to="`/recipes/${r.id}`">
-                    <img
-                        v-if="r.default_image || r.image"
-                        :src="r.default_image || r.image"
-                        class="card-img-top"
-                        :alt="r.title"
-                    />
-                </router-link>
-                <div class="card-body">
-                    <h5 class="card-title">{{ r.title }}</h5>
-                    <router-link :to="`/recipes/${r.id}`" class="btn btn-outline-primary btn-sm">Подробнее</router-link>
-                </div>
-            </article>
+            <RecipeCard :recipe="r" />
         </div>
     </div>
 </template>

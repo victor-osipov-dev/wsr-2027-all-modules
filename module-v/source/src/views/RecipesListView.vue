@@ -1,6 +1,7 @@
 <script setup>
 import { ref, onMounted } from 'vue';
 import api, { asList, errorMessage } from '../api';
+import RecipeCard from '../components/RecipeCard.vue';
 
 const recipes = ref([]);
 const sort = ref('created_at_desc');
@@ -41,26 +42,7 @@ onMounted(load);
 
     <div class="row g-3">
         <div v-for="r in recipes" :key="r.id" class="col-md-6 col-lg-4">
-            <article class="card h-100">
-                <router-link :to="`/recipes/${r.id}`">
-                    <img
-                        v-if="r.default_image || r.image"
-                        :src="r.default_image || r.image"
-                        class="card-img-top"
-                        :alt="r.title"
-                    />
-                </router-link>
-                <div class="card-body d-flex flex-column">
-                    <h5 class="card-title">{{ r.title }}</h5>
-                    <p class="card-text text-muted small">{{ r.description }}</p>
-                    <p class="small mb-2">
-                        🔥 {{ r.calories }} ккал · ⏱ {{ r.formatted_time || r.cooking_time + ' мин' }}
-                    </p>
-                    <router-link :to="`/recipes/${r.id}`" class="btn btn-outline-primary btn-sm mt-auto"
-                        >Подробнее</router-link
-                    >
-                </div>
-            </article>
+            <RecipeCard :recipe="r" />
         </div>
     </div>
 </template>
