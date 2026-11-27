@@ -102,7 +102,10 @@ class AdminController extends \Illuminate\Routing\Controller
     }
     private function listData(\Illuminate\Http\Request $request, ?\App\Models\Recipe $form): array
     {
-        $filters = $request->only(['difficulty', 'time_range', 'category_id', 'price']);
+        $filters = array_merge(
+            ['difficulty' => null, 'time_range' => null, 'category_id' => null, 'price' => null],
+            $request->only(['difficulty', 'time_range', 'category_id', 'price']),
+        );
         $sort = (string) $request->input('sort', 'newest_desc');
         [$column, $direction] = self::SORTS[$sort] ?? self::SORTS['newest_desc'];
         $recipes = \App\Models\Recipe::withTrashed()

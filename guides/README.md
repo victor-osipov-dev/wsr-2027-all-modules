@@ -49,3 +49,11 @@
 - [`MODULE-A.md`](MODULE-A.md) — интерфейс, 7 страниц, CSS-only.
 - [`MODULE-B.md`](MODULE-B.md) — Laravel-админка и REST API.
 - [`MODULE-V.md`](MODULE-V.md) — Vue SPA.
+
+Полные версии со **всем кодом** каждого файла и инструкцией «куда писать»:
+
+- [`full/MODULE-A.md`](full/MODULE-A.md)
+- [`full/MODULE-B.md`](full/MODULE-B.md)
+- [`full/MODULE-V.md`](full/MODULE-V.md)
+
+Проверка и хронометраж действий — в [`full/TIME-ACTIONS.md`](full/TIME-ACTIONS.md).
