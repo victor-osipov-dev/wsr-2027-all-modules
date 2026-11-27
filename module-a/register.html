@@ -4,19 +4,15 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width,initial-scale=1" />
         <title>Регистрация — Открой Оренбуржье</title>
-        <link rel="icon" type="image/png" href="media/favicon.png" />
         <link rel="stylesheet" href="css/site.css" />
-        <link rel="stylesheet" href="css/print.css" media="print" />
     </head>
     <body>
         <header>
             <div class="wrap bar">
-                <a href="index.html" aria-label="На главную"
-                    ><img id="logo" src="media/logo.png" alt="Логотип «Открой Оренбуржье»"
-                /></a>
+                <a href="index.html"><img id="logo" src="media/logo.png" alt="Логотип «Открой Оренбуржье»" /></a>
                 <input type="checkbox" id="burger" />
-                <label class="burger" for="burger" aria-label="Меню"><span></span><span></span><span></span></label>
-                <nav id="main-nav" aria-label="Основное меню">
+                <label class="burger" for="burger"><span></span><span></span><span></span></label>
+                <nav id="main-nav">
                     <ul>
                         <li><a id="nav-login" href="login.html">Войти</a></li>
                         <li><a id="nav-register" href="register.html">Регистрация</a></li>
@@ -37,7 +33,7 @@
                     <form action="login.html" method="post">
                         <div class="f field">
                             <label for="r-email">E-mail</label>
-                            <input type="email" id="r-email" placeholder="you@example.com" required />
+                            <input type="email" id="r-email" placeholder="you@example.com" value="anna@" required />
                             <span class="msg e">Заполните обязательное поле.</span
                             ><span class="msg x">Некорректный e-mail.</span
                             ><span class="msg o">E-mail указан корректно.</span>
@@ -51,7 +47,7 @@
                         </div>
                         <div class="f field">
                             <label for="r-first">Имя</label>
-                            <input type="text" id="r-first" placeholder="Иван" minlength="2" required />
+                            <input type="text" id="r-first" placeholder="Иван" value="Анна" minlength="2" required />
                             <span class="msg e">Заполните обязательное поле.</span
                             ><span class="msg x">Слишком короткое имя.</span
                             ><span class="msg o">Имя указано корректно.</span>
@@ -99,7 +95,7 @@
                     <a href="tel:+78007654321">8-800-765-43-21</a> ·
                     <a href="mailto:info@orenlandmarks.ru">info@orenlandmarks.ru</a>
                 </p>
-                <nav aria-label="Меню сайта">
+                <nav>
                     <a href="index.html">Главная</a><a href="login.html">Вход</a><a href="register.html">Регистрация</a
                     ><a href="profile.html">Личный кабинет</a><a href="landmark.html">Страница достопримечательности</a
                     ><a href="admin.html">Административная панель</a><a href="index_dark.html">Главная - тёмная тема</a>

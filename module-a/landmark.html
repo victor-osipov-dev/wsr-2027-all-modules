@@ -4,19 +4,16 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width,initial-scale=1" />
         <title>Караван-Сарай — достопримечательность</title>
-        <link rel="icon" type="image/png" href="media/favicon.png" />
         <link rel="stylesheet" href="css/site.css" />
         <link rel="stylesheet" href="css/print.css" media="print" />
     </head>
     <body>
         <header>
             <div class="wrap bar">
-                <a href="index.html" aria-label="На главную"
-                    ><img id="logo" src="media/logo.png" alt="Логотип «Открой Оренбуржье»"
-                /></a>
+                <a href="index.html"><img id="logo" src="media/logo.png" alt="Логотип «Открой Оренбуржье»" /></a>
                 <input type="checkbox" id="burger" />
-                <label class="burger" for="burger" aria-label="Меню"><span></span><span></span><span></span></label>
-                <nav id="main-nav" aria-label="Основное меню">
+                <label class="burger" for="burger"><span></span><span></span><span></span></label>
+                <nav id="main-nav">
                     <ul>
                         <li><a id="nav-login" href="login.html">Войти</a></li>
                         <li><a id="nav-register" href="register.html">Регистрация</a></li>
@@ -36,7 +33,7 @@
                     <h1>Караван-Сарай</h1>
                     <p class="print-only">Добро пожаловать!</p>
                     <p class="mut"><span class="badge">Памятник архитектуры</span> Опубликовано: 12.03.2026</p>
-                    <div class="card"><img src="media/img/landmark-karavan-saray.jpg" alt="Караван-Сарай" /></div>
+                    <div class="card cover"><img src="media/img/landmark-karavan-saray.jpg" alt="Караван-Сарай" /></div>
                     <h2>Описание</h2>
                     <p>
                         Караван-Сарай — историко-архитектурный комплекс, построенный в 1837–1846 годах в Оренбурге. Он
@@ -52,11 +49,11 @@
                             <p><b>Марина Волкова</b> · публикация: 18.03.2026</p>
                             <p>Величественное место! Минарет виден издалека.</p>
                         </div>
-                        <div class="card in" style="margin-top: 10px">
+                        <div class="card in">
                             <p><b>Ринат Юсупов</b> · публикация: 25.03.2026</p>
                             <p>Много узнал об истории края на экскурсии.</p>
                         </div>
-                        <div class="card in" style="margin-top: 10px">
+                        <div class="card in">
                             <p><b>Елена Смирнова</b> · публикация: 01.04.2026</p>
                             <p>Отличное место для прогулки семьёй.</p>
                         </div>
@@ -67,20 +64,28 @@
             <section class="correction">
                 <div class="wrap" style="max-width: 620px">
                     <div class="card in">
-                        <h2>Предложить исправление</h2>
-                        <p class="mut">Помогите сделать информацию точнее</p>
+                        <div class="form-head">
+                            <span class="hint">?</span>
+                            <div>
+                                <h2>Предложить исправление</h2>
+                                <p class="mut">Помогите сделать информацию точнее</p>
+                            </div>
+                        </div>
                         <form id="correction-form" action="#" enctype="multipart/form-data">
                             <div class="f">
-                                <label for="correction-name">Имя пользователя</label
-                                ><input type="text" id="correction-name" placeholder="Иван Петров" />
+                                <label for="correction-name">Имя пользователя <span class="req">*</span></label>
+                                <input type="text" id="correction-name" placeholder="Иван Петров" required />
                             </div>
                             <div class="f">
-                                <label for="correction-email">E-mail для обратной связи</label
-                                ><input type="email" id="correction-email" placeholder="you@example.com" />
+                                <label for="correction-email"
+                                    >E-mail для обратной связи <span class="req">*</span></label
+                                >
+                                <input type="email" id="correction-email" placeholder="you@example.com" required />
                             </div>
                             <div class="f">
-                                <label for="correction-type">Тип исправления</label>
-                                <select id="correction-type">
+                                <label for="correction-type">Тип исправления <span class="req">*</span></label>
+                                <select id="correction-type" required>
+                                    <option value="">Выберите тип</option>
                                     <option>Неточность в описании</option>
                                     <option>Устаревшие данные</option>
                                     <option>Некорректные координаты</option>
@@ -89,20 +94,24 @@
                                 </select>
                             </div>
                             <div class="f">
-                                <label for="correction-text">Описание предлагаемого исправления</label
-                                ><textarea
+                                <label for="correction-text"
+                                    >Описание предлагаемого исправления <span class="req">*</span></label
+                                >
+                                <textarea
                                     id="correction-text"
                                     rows="4"
                                     placeholder="Опишите, что нужно исправить..."
+                                    required
                                 ></textarea>
                             </div>
                             <div class="f">
-                                <label for="correction-file">Подтверждающее фото</label
-                                ><input type="file" id="correction-file" accept="image/*" />
+                                <label for="correction-file">Подтверждающее фото</label>
+                                <input type="file" id="correction-file" accept="image/*" />
+                                <small class="mut">Перетащите файл или нажмите для выбора (jpg, png, до 5 Мб)</small>
                             </div>
-                            <div class="f">
+                            <div class="f consent">
                                 <label
-                                    ><input type="checkbox" id="correction-consent" /> Согласен на обработку
+                                    ><input type="checkbox" id="correction-consent" required /> Согласен на обработку
                                     персональных данных</label
                                 >
                             </div>
@@ -119,7 +128,7 @@
                     <a href="tel:+78007654321">8-800-765-43-21</a> ·
                     <a href="mailto:info@orenlandmarks.ru">info@orenlandmarks.ru</a>
                 </p>
-                <nav aria-label="Меню сайта">
+                <nav>
                     <a href="index.html">Главная</a><a href="login.html">Вход</a><a href="register.html">Регистрация</a
                     ><a href="profile.html">Личный кабинет</a><a href="landmark.html">Страница достопримечательности</a
                     ><a href="admin.html">Административная панель</a><a href="index_dark.html">Главная - тёмная тема</a>

@@ -165,13 +165,13 @@ footer {
     padding: 24px 0;
 }
 
-footer a {
+footer nav a {
     display: block;
     padding: 2px 0;
     color: var(--tx);
 }
 
-footer a:hover {
+footer nav a:hover {
     color: var(--p);
 }
 
@@ -189,6 +189,14 @@ footer a:hover {
     grid-template-columns: repeat(5, 1fr);
 }
 
+.cols-side {
+    grid-template-columns: 300px 1fr;
+}
+
+.cols-2 {
+    grid-template-columns: 1fr 1fr;
+}
+
 .card {
     background: var(--sf);
     border: 1px solid var(--bd);
@@ -202,8 +210,23 @@ footer a:hover {
     object-fit: cover;
 }
 
-.card .in {
+.card.cover img {
+    height: auto;
+    max-height: 420px;
+}
+
+.card .in,
+.card.in {
     padding: 10px;
+}
+
+#my-landmarks > .card + .card,
+#admin-landmarks-list > .card + .card {
+    margin-top: 10px;
+}
+
+.comments .card + .card {
+    margin-top: 10px;
 }
 
 .card h3 {
@@ -298,6 +321,10 @@ textarea {
     font: inherit;
 }
 
+input[type='checkbox'] {
+    width: auto;
+}
+
 input:focus,
 select:focus,
 textarea:focus {
@@ -311,6 +338,81 @@ textarea:focus {
     margin-top: 4px;
 }
 
+/* Форма «Предложить исправление» — по макету media/design/form.png */
+.correction .card.in {
+    padding: 40px;
+    border: 2px solid var(--bd);
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(20, 40, 30, 0.12);
+}
+
+.form-head {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+.form-head h2 {
+    margin: 0 0 2px;
+    font-size: 24px;
+}
+
+.form-head .mut {
+    margin: 0;
+    font-size: 13px;
+}
+
+.hint {
+    flex: 0 0 46px;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--p);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.correction .f {
+    margin-bottom: 34px;
+}
+
+.correction label {
+    font-size: 14px;
+}
+
+.req {
+    color: #c0392b;
+}
+
+.correction input:focus,
+.correction select:focus,
+.correction textarea:focus {
+    box-shadow: 0 0 0 4px rgba(31, 107, 74, 0.18);
+}
+
+#correction-file {
+    border-style: dashed;
+    padding: 18px 10px;
+}
+
+#correction-file + small {
+    display: block;
+    margin-top: 6px;
+    font-size: 12px;
+}
+
+.correction .consent {
+    margin-bottom: 26px;
+}
+
+.correction .btn {
+    width: 100%;
+}
+
 /* Слайдер (переключение только CSS) */
 .slider {
     position: relative;
@@ -319,9 +421,7 @@ textarea:focus {
 }
 
 .slider > input {
-    position: absolute;
-    opacity: 0;
-    pointer-events: none;
+    display: none;
 }
 
 .slides {
@@ -372,13 +472,18 @@ textarea:focus {
 .arrows {
     position: absolute;
     inset: 0;
+}
+
+.ar {
+    position: absolute;
+    inset: 0;
     display: none;
     align-items: center;
     justify-content: space-between;
     padding: 0 10px;
 }
 
-.ar {
+.ar label {
     width: 40px;
     height: 40px;
     border-radius: 50%;
@@ -480,7 +585,7 @@ textarea:focus {
         display: flex;
     }
 
-    nav {
+    header nav {
         position: absolute;
         left: 0;
         right: 0;
@@ -495,13 +600,18 @@ textarea:focus {
         display: block;
     }
 
-    nav ul {
+    header nav ul {
         flex-direction: column;
     }
 
     .g4,
     .g5 {
         grid-template-columns: 1fr 1fr;
+    }
+
+    .cols-side,
+    .cols-2 {
+        grid-template-columns: 1fr;
     }
 }
 
