@@ -119,23 +119,10 @@ class ApiController extends \Illuminate\Routing\Controller
             ->orderBy($column, $direction)
             ->paginate($perPage)
             ->appends($request->query());
-        return response()->json(
-            [
-                'current_page' => $p->currentPage(),
-                'data' => collect($p->items())->map(fn($r) => $this->listRecipe($r))->values(),
-                'first_page_url' => $p->url(1),
-                'from' => $p->firstItem(),
-                'last_page' => $p->lastPage(),
-                'last_page_url' => $p->url($p->lastPage()),
-                'next_page_url' => $p->nextPageUrl(),
-                'path' => $p->path(),
-                'per_page' => $p->perPage(),
-                'prev_page_url' => $p->previousPageUrl(),
-                'to' => $p->lastItem(),
-                'total' => $p->total(),
-            ],
-            200,
-        );
+        $payload = $p->toArray();
+        unset($payload['links']);
+        $payload['data'] = collect($p->items())->map(fn($r) => $this->listRecipe($r));
+        return response()->json($payload, 200);
     }
     public function recipe(int $id): \Illuminate\Http\JsonResponse
     {
@@ -283,7 +270,6 @@ class ApiController extends \Illuminate\Routing\Controller
             'title' => $r->title,
             'description' => $r->description,
             'cooking_time' => $r->cooking_time,
-            'calories' => $r->calories,
             'difficulty' => $r->difficulty,
             'price' => (float) $r->price,
             'category' => $r->category ? ['id' => $r->category->id, 'name' => $r->category->name] : null,
@@ -329,12 +315,7 @@ class ApiController extends \Illuminate\Routing\Controller
     private function findPurchase(string $paymentId): ?\App\Models\Purchase
     {
         $paymentId = strtolower(trim($paymentId));
-        if ($paymentId === '') {
-            return null;
-        }
-        $purchase = \App\Models\Purchase::whereNotNull('order_number')
-            ->get()
-            ->first(fn($p) => md5((string) $p->order_number) === $paymentId);
+        $purchase = \App\Models\Purchase::get()->first(fn($p) => md5((string) $p->order_number) === $paymentId);
         return $purchase ?? (ctype_digit($paymentId) ? \App\Models\Purchase::find((int) $paymentId) : null);
     }
     private function orderNumber(): string

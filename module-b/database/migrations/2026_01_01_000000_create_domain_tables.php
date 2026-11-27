@@ -37,7 +37,6 @@ return new class extends \Illuminate\Database\Migrations\Migration {
             $table->string('title', 20);
             $table->string('description', 255);
             $table->unsignedInteger('cooking_time');
-            $table->unsignedInteger('calories')->nullable();
             $table->enum('difficulty', ['легко', 'средне', 'сложно']);
             $table->decimal('price', 10, 2)->default(0);
             $table->foreignId('category_id')->constrained('categories')->restrictOnDelete();

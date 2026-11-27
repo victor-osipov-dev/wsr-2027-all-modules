@@ -9,7 +9,7 @@ class Recipe extends \Illuminate\Database\Eloquent\Model
     protected $guarded = [];
     protected function casts(): array
     {
-        return ['cooking_time' => 'integer', 'calories' => 'integer', 'price' => 'decimal:2'];
+        return ['cooking_time' => 'integer', 'price' => 'decimal:2'];
     }
     public function category()
     {

@@ -17,18 +17,14 @@
                         ->all()
                     : [],
             );
-            while (count($ingredientRows) < 3) {
-                $ingredientRows[] = ['ingredient_id' => '', 'quantity' => '', 'unit' => 'шт'];
-            }
             $stepRows = old(
                 'steps',
                 $form->exists
                     ? $form->steps->map(fn($s) => ['title' => $s->title, 'description' => $s->description])->all()
                     : [],
             );
-            while (count($stepRows) < 3) {
-                $stepRows[] = ['title' => '', 'description' => ''];
-            }
+            $ingredientRows = array_pad($ingredientRows, 3, ['ingredient_id' => '', 'quantity' => '', 'unit' => 'шт']);
+            $stepRows = array_pad($stepRows, 3, ['title' => '', 'description' => '']);
             $def = $form->exists ? $form->images->firstWhere('is_default', true) : null;
             $defaultKey = old('default_image', $def ? 'existing_' . $def->id : 'new_0');
             $existingImages = $form->exists ? $form->images : collect();
@@ -48,7 +44,7 @@
                 @enderror
             </div>
             <div class="row g-2">
-                <div class="col-md-4 mb-2"><label class="form-label" for="cooking_time">Время, мин *</label><input
+                <div class="col-md-6 mb-2"><label class="form-label" for="cooking_time">Время, мин *</label><input
                         type="number" name="cooking_time" id="cooking_time" min="1"
                         value="{{ old('cooking_time', $form->cooking_time) }}"
                         class="form-control @error('cooking_time') is-invalid @enderror">
@@ -56,15 +52,7 @@
                         <div class="invalid-feedback">{{ $message }}</div>
                     @enderror
                 </div>
-                <div class="col-md-4 mb-2"><label class="form-label" for="calories">Калорийность, ккал</label><input
-                        type="number" name="calories" id="calories" min="0"
-                        value="{{ old('calories', $form->calories) }}"
-                        class="form-control @error('calories') is-invalid @enderror">
-                    @error('calories')
-                        <div class="invalid-feedback">{{ $message }}</div>
-                    @enderror
-                </div>
-                <div class="col-md-4 mb-2"><label class="form-label" for="price">Цена, ₽ (0 или &gt; 100)</label><input
+                <div class="col-md-6 mb-2"><label class="form-label" for="price">Цена, ₽ (0 или &gt; 100)</label><input
                         type="number" name="price" id="price" min="0" step="0.01"
                         value="{{ old('price', $form->price) }}" class="form-control @error('price') is-invalid @enderror">
                     @error('price')
@@ -133,7 +121,7 @@
                         value="{{ $row['description'] ?? '' }}"
                         class="form-control @error("steps.$index.description") is-invalid @enderror"></div>
             @endforeach
-            <h6 class="mt-3">Изображения {{ $form->exists ? '' : '*' }} — ≥1, ≤2 Мб, ≥500×500 px, jpg/jpeg/png/webp</h6>
+            <h6 class="mt-3">Изображения {{ $form->exists ? '' : '*' }} — 2+, ≤2 Мб, 500×500+, jpg/png/webp</h6>
             <input type="file" name="images[]" multiple accept="image/jpeg,image/png,image/webp"
                 class="form-control @error('images') is-invalid @enderror">
             @error('images')

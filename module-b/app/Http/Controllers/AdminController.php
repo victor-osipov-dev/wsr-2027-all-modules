@@ -10,7 +10,7 @@ class AdminController extends \Illuminate\Routing\Controller
         'time_asc' => ['cooking_time', 'asc'],
         'time_desc' => ['cooking_time', 'desc'],
     ];
-    private const COLUMNS = ['title', 'description', 'cooking_time', 'calories', 'difficulty', 'price', 'category_id'];
+    private const COLUMNS = ['title', 'description', 'cooking_time', 'difficulty', 'price', 'category_id'];
     public function login(\Illuminate\Http\Request $request): \Illuminate\Http\RedirectResponse
     {
         $request->validate(
@@ -147,7 +147,6 @@ class AdminController extends \Illuminate\Routing\Controller
             'title' => ['required', 'string', 'max:20'],
             'description' => ['required', 'string', 'min:50', 'max:250'],
             'cooking_time' => ['required', 'integer', 'min:1'],
-            'calories' => ['nullable', 'integer', 'min:0'],
             'difficulty' => ['required', \Illuminate\Validation\Rule::in(\App\Models\Recipe::DIFFICULTIES)],
             'price' => [
                 'nullable',
@@ -165,7 +164,7 @@ class AdminController extends \Illuminate\Routing\Controller
             'steps' => ['required', 'array', 'min:1'],
             'steps.*.title' => ['required', 'string', 'max:40'],
             'steps.*.description' => ['required', 'string', 'max:255'],
-            'images' => $recipe === null ? ['required', 'array', 'min:1'] : ['nullable', 'array'],
+            'images' => $recipe === null ? ['required', 'array', 'min:2'] : ['nullable', 'array'],
             'images.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:2048', 'dimensions:min_width=500,min_height=500'],
         ]);
         $remaining =
@@ -175,9 +174,9 @@ class AdminController extends \Illuminate\Routing\Controller
                     ->images()
                     ->whereNotIn('id', array_map('intval', (array) $request->input('delete_images', [])))
                     ->count();
-        if ($remaining + count(array_filter((array) $request->file('images', []))) < 1) {
+        if ($remaining + count(array_filter((array) $request->file('images', []))) < 2) {
             throw \Illuminate\Validation\ValidationException::withMessages([
-                'images' => 'У рецепта должно остаться хотя бы одно изображение.',
+                'images' => 'У рецепта должно остаться хотя бы два изображения.',
             ]);
         }
         return $data;

@@ -42,7 +42,6 @@ class DatabaseSeeder extends Seeder
                 'Борщ',
                 'Классический борщ с говядиной, свеклой и капустой. Наваристый и ароматный.',
                 120,
-                200,
                 'средне',
                 0,
                 'Первые блюда',
@@ -53,7 +52,6 @@ class DatabaseSeeder extends Seeder
                 'Окрошка',
                 'Летняя окрошка на кефире с картофелем, яйцом и свежей зеленью. Освежающий вкус.',
                 25,
-                90,
                 'легко',
                 0,
                 'Первые блюда',
@@ -64,7 +62,6 @@ class DatabaseSeeder extends Seeder
                 'Плов',
                 'Мастер-класс по приготовлению рассыпчатого узбекского плова с говядиной и специями.',
                 150,
-                400,
                 'сложно',
                 350.0,
                 'Вторые блюда',
@@ -75,7 +72,6 @@ class DatabaseSeeder extends Seeder
                 'Медовик',
                 'Мастер-класс по приготовлению нежного медового торта с кремом из сметаны. Пошагово.',
                 200,
-                420,
                 'сложно',
                 500.0,
                 'Десерты',
@@ -86,7 +82,6 @@ class DatabaseSeeder extends Seeder
                 'Пицца',
                 'Домашняя пицца «Маргарита» с томатным соусом, моцареллой и базиликом на тонком тесте.',
                 40,
-                320,
                 'средне',
                 320.0,
                 'Вторые блюда',
@@ -99,7 +94,6 @@ class DatabaseSeeder extends Seeder
                 $title,
                 'Домашний рецепт «' . $title . '»: простой и вкусный, подходит для ежедневного меню.',
                 15 + $i * 35,
-                120 + $i * 60,
                 ['легко', 'средне', 'сложно'][$i],
                 $i % 2 ? 150.0 : 0,
                 'Вторые блюда',
@@ -109,13 +103,12 @@ class DatabaseSeeder extends Seeder
         }
         foreach (
             $recipes
-            as $index => [$title, $description, $time, $calories, $difficulty, $price, $category, $ingredients, $steps]
+            as $index => [$title, $description, $time, $difficulty, $price, $category, $ingredients, $steps]
         ) {
             $recipe = Recipe::create([
                 'title' => $title,
                 'description' => $description,
                 'cooking_time' => $time,
-                'calories' => $calories,
                 'difficulty' => $difficulty,
                 'price' => $price,
                 'category_id' => Category::where('name', $category)->value('id'),
